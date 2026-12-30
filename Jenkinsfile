@@ -1,14 +1,14 @@
 pipeline {
-    agent any
-
-    stages {
-        stage('Build') {
             agent {
                 docker {
                     image 'node:18-alpine'
                     reuseNode true
                 }
             }
+
+    stages {
+        stage('Build') {
+
             steps {
                 sh '''
                    ls -la
@@ -26,7 +26,7 @@ pipeline {
                 echo 'Test Stage'
                 sh '''
                    test -f build/index.html
-                   nmp test
+                   npm test
                 '''
             }
         }
